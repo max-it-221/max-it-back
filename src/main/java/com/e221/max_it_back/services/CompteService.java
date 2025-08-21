@@ -22,6 +22,7 @@ public class CompteService {
     private final CompteRepository compteRepository;
     private final ClientService clientService;
     private final CitoyenService citoyenService;
+
     public Compte getById(Long id) {
         return compteRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Compte non trouvé avec l'id " + id));
@@ -39,7 +40,9 @@ public class CompteService {
 
     public Compte save(CompteRequestDto compteDto) {
         CitoyenDTO citoyenDTO = citoyenService.getCitoyenByNci(compteDto.getNci()).orElseThrow(()->new EntityNotFoundException("Citoyen avec le NCI " + compteDto.getNci() + " non trouvé") );
-
+        if (citoyenDTO==null) return null;
+        ClientDTO clientDTO=clientService.getClientByNumero(compteDto.getNumero());
+        if (clientDTO==null) return null;
         Compte compte = new Compte();
         compte.setNci(compteDto.getNci());
         compte.setTelephone(compteDto.getNumero());
