@@ -30,7 +30,7 @@ public class TransactionController {
     }
 
     @GetMapping("/client/{numero}")
-    public ClientDTO getClient(@PathVariable String numero) {
+    public Optional<ClientDTO> getClient(@PathVariable String numero) {
         return clientService.getClientByNumero(numero);
     }
 
